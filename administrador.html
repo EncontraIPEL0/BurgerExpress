@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel de gestão da BurgerExpress.">
+  <title>Área do gerente | BurgerExpress</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/imagens/logotipo/logo-burgerexpress.png" alt="BurgerExpress">
+      <span>Burger<span class="brand-orange">Express</span></span>
+    </a>
+
+    <nav>
+      <a href="index.html">Ver site</a>
+      <a href="cliente.html">Ver menu</a>
+      <button type="button" id="logout-button" class="admin-logout" hidden>
+        Terminar sessão
+      </button>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+
+    <!-- LOGIN -->
+    <section id="admin-login" class="admin-login">
+     
+      <span class="eyebrow">ACESSO RESTRITO</span>
+      <h1>Área do gerente</h1>
+      <p>Introduz a palavra-passe para aceder ao painel de gestão.</p>
+
+      <form id="admin-login-form">
+        <label for="admin-password">Palavra-passe</label>
+        <input
+          type="password"
+          id="admin-password"
+          placeholder="Introduz a palavra-passe"
+          required
+        >
+
+        <button type="submit" class="btn btn-primary">
+          Entrar no painel →
+        </button>
+
+        <p id="login-error" class="admin-error"></p>
+      </form>
+
+      <small>Acesso de demonstração escolar.</small>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="admin-dashboard" hidden>
+
+      <div class="admin-welcome">
+        <div>
+          <span class="eyebrow">GESTÃO DA HAMBURGUERIA</span>
+          <h1>Painel do gerente</h1>
+          <p>Bem-vindo! Aqui podes acompanhar a actividade da BurgerExpress.</p>
+        </div>
+
+        <div class="admin-date" id="admin-date"></div>
+      </div>
+
+      <!-- RESUMO -->
+      <div class="admin-stats">
+
+        <article class="admin-stat">
+          <span>Total de pedidos</span>
+          <strong id="stat-total">0</strong>
+          <small>Todos os pedidos registados</small>
+        </article>
+
+        <article class="admin-stat">
+          <span>Recebidos</span>
+          <strong id="stat-received">0</strong>
+          <small>Aguardam confirmação</small>
+        </article>
+
+        <article class="admin-stat">
+          <span>Em preparação</span>
+          <strong id="stat-preparing">0</strong>
+          <small>Pedidos em andamento</small>
+        </article>
+
+        <article class="admin-stat">
+          <span>Entregues</span>
+          <strong id="stat-delivered">0</strong>
+          <small>Pedidos concluídos</small>
+        </article>
+
+      </div>
+
+      <!-- NAVEGAÇÃO -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-tab="orders">
+          Pedidos
+        </button>
+
+        <button type="button" class="admin-tab" data-tab="products">
+          Produtos
+        </button>
+
+        <button type="button" class="admin-tab" data-tab="history">
+          Histórico
+        </button>
+      </div>
+
+      <!-- PEDIDOS -->
+      <section class="admin-section" id="orders-section">
+
+        <div class="admin-section-heading">
+          <div>
+            <span class="eyebrow">ACOMPANHAMENTO</span>
+            <h2>Pedidos recebidos</h2>
+          </div>
+
+          <button type="button" class="admin-refresh" id="refresh-orders">
+            ↻ Actualizar
+          </button>
+        </div>
+
+        <div class="admin-filter">
+          <input
+            type="search"
+            id="order-search"
+            placeholder="Pesquisar por cliente ou número..."
+          >
+
+          <select id="order-filter">
+            <option value="todos">Todos os estados</option>
+            <option value="recebido">Recebidos</option>
+            <option value="confirmado">Confirmados</option>
+            <option value="em_preparacao">Em preparação</option>
+            <option value="saiu_para_entrega">Saiu para entrega</option>
+            <option value="entregue">Entregues</option>
+            <option value="rejeitado">Rejeitados</option>
+          </select>
+        </div>
+
+        <div id="orders-list" class="admin-orders">
+          <p class="admin-empty">A carregar pedidos...</p>
+        </div>
+
+      </section>
+
+      <!-- PRODUTOS -->
+      <section class="admin-section" id="products-section" hidden>
+
+        <div class="admin-section-heading">
+          <div>
+            <span class="eyebrow">CATÁLOGO</span>
+            <h2>Gestão de produtos</h2>
+          </div>
+        </div>
+
+        <form id="product-form" class="admin-product-form">
+
+          <h3 id="product-form-title">Adicionar novo produto</h3>
+
+          <input type="hidden" id="product-id">
+
+          <div class="admin-form-grid">
+
+            <div>
+              <label for="product-name">Nome do produto</label>
+              <input type="text" id="product-name" required>
+            </div>
+
+            <div>
+              <label for="product-price">Preço (Kz)</label>
+              <input type="number" id="product-price" min="1" required>
+            </div>
+
+            <div>
+              <label for="product-category">Categoria</label>
+              <select id="product-category" required>
+                <option value="hamburguers">Hambúrgueres</option>
+                <option value="acompanhamentos">Acompanhamentos</option>
+                <option value="bebidas">Bebidas</option>
+                <option value="sobremesas">Sobremesas</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="product-image">Caminho da imagem</label>
+              <input
+                type="text"
+                id="product-image"
+                placeholder="assets/imagens/hamburguers/hamburguer.jpg"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="btn btn-primary" id="save-product-button">
+              Guardar produto
+            </button>
+
+            <button type="button" class="admin-cancel" id="cancel-product-edit" hidden>
+              Cancelar edição
+            </button>
+          </div>
+
+        </form>
+
+        <div class="admin-section-heading product-list-heading">
+          <h3>Produtos disponíveis no menu</h3>
+        </div>
+
+        <div id="admin-products-list" class="admin-products-list"></div>
+
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="admin-section" id="history-section" hidden>
+
+        <div class="admin-section-heading">
+          <div>
+            <span class="eyebrow">REGISTO DE ACTIVIDADE</span>
+            <h2>Histórico de pedidos</h2>
+          </div>
+        </div>
+
+        <div id="history-list" class="admin-orders"></div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Burger<span>Express</span></strong>
+    <span>Contacto: 953935543</span>
+    <span>© <span id="year"></span> · Todos os direitos reservados.</span>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/produtos.js"></script>
+  <script src="assets/js/administrador.js"></script>
+
+</body>
+</html>

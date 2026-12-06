@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Escolhe os teus favoritos no menu BurgerExpress.">
+  <title>Menu | BurgerExpress</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/imagens/logotipo/logo-burgerexpress.png" alt="BurgerExpress">
+      <span>Burger<span class="brand-orange">Express</span></span>
+    </a>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="#menu">Menu</a>
+      <a href="#carrinho">Carrinho (<span id="cart-count">0</span>)</a>
+      <a href="administrador.html">Área do gerente</a>
+    </nav>
+  </header>
+
+  <main class="menu-page">
+
+    <section class="menu-heading">
+      <span class="eyebrow">SABOR EM CADA MOMENTO</span>
+      <h1>Escolhe o que te apetece!</h1>
+      <p>Descobre os nossos produtos e prepara o teu pedido.</p>
+    </section>
+
+    <section class="menu-layout" id="menu">
+
+      <div class="products-area">
+
+        <div class="category-filters">
+          <button class="filter-btn active" data-category="todos">Todos</button>
+          <button class="filter-btn" data-category="hamburguers">🍔 Hambúrgueres</button>
+          <button class="filter-btn" data-category="acompanhamentos">🍟 Acompanhamentos</button>
+          <button class="filter-btn" data-category="bebidas">🥤 Bebidas</button>
+          <button class="filter-btn" data-category="sobremesas">🍰 Sobremesas</button>
+        </div>
+
+        <div id="products-grid" class="products-grid">
+          <p>A carregar o menu...</p>
+        </div>
+
+      </div>
+
+      <aside class="cart-panel" id="carrinho">
+
+        <div class="cart-title">
+          <div>
+            <span class="eyebrow">O TEU PEDIDO</span>
+            <h2>Meu carrinho</h2>
+          </div>
+          <span class="cart-icon">🛒</span>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+          <div class="cart-empty">
+            <span>🛍️</span>
+            <strong>O carrinho está vazio</strong>
+            <p>Adiciona os teus produtos favoritos.</p>
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">0 Kz</strong>
+          </div>
+          <div class="summary-line total-line">
+            <span>Total</span>
+            <strong id="cart-total">0 Kz</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form">
+
+          <h3>Dados para entrega</h3>
+
+          <label for="customer-name">Nome completo</label>
+          <input type="text" id="customer-name" placeholder="O teu nome" required>
+
+          <label for="customer-phone">Telefone</label>
+          <input type="tel" id="customer-phone" placeholder="Ex.: 923000000" required>
+
+          
+          <label for="customer-address">Endereço de entrega</label>
+          <textarea id="customer-address" rows="3" placeholder="Bairro, rua, casa ou referência..." required></textarea>
+
+          <button type="button" id="get-location" class="location-btn">
+            Usar a minha localização GPS
+          </button>
+
+          <p id="location-status" class="location-status">
+            Opcional: podes partilhar a tua localização para facilitar a entrega.
+          </p>
+
+
+          <button type="submit" class="btn btn-primary checkout-btn" id="checkout-button">
+            Continuar com pedido →
+          </button>
+
+          <p class="checkout-note">
+            Depois de preparar o pedido, poderás enviá-lo à BurgerExpress pelo WhatsApp ou SMS.
+          </p>
+
+        </form>
+
+      </aside>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Burger<span>Express</span></strong>
+    <span>Contacto: 953935543</span>
+    <span>© <span id="year"></span> · Todos os direitos reservados.</span>
+  </footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/produtos.js"></script>
+<script src="assets/js/pedidos.js"></script>
+<script src="assets/js/carrinho.js"></script>
+
+</body>
+</html>
